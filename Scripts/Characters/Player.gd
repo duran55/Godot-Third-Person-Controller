@@ -19,6 +19,10 @@ const ANIM_IWR_BLEND := &"parameters/iwr_blend/blend_amount"
 @onready var spring_arm_pivot : Node3D = $SpringArmPivot
 @onready var animator : AnimationTree = $AnimationTree
 
+func _input(_event):
+	if Input.is_action_just_pressed("quit"):
+		get_tree().quit()
+		
 func _physics_process(delta):
 	var move_direction : Vector3 = Vector3.ZERO
 	move_direction.x = Input.get_action_strength("move_right") - Input.get_action_strength("move_left")

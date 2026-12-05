@@ -12,6 +12,8 @@ var speed : float
 @export var gravity : float = 50.0
 
 const ANIMATION_BLEND : float = 7.0
+const ANIM_GROUND_AIR := &"parameters/ground_air_transition/transition_request"
+const ANIM_IWR_BLEND := &"parameters/iwr_blend/blend_amount"
 
 @onready var player_mesh : Node3D = $Mesh
 @onready var spring_arm_pivot : Node3D = $SpringArmPivot
@@ -50,14 +52,14 @@ func _physics_process(delta):
 
 func animate(delta):
 	if is_on_floor():
-		animator.set("parameters/ground_air_transition/transition_request", "grounded")
+		animator.set(ANIM_GROUND_AIR, "grounded")
 		
 		if velocity.length_squared() > 0.001:
 			if speed == run_speed:
-				animator.set("parameters/iwr_blend/blend_amount", lerp(animator.get("parameters/iwr_blend/blend_amount"), 1.0, delta * ANIMATION_BLEND))
+				animator.set(ANIM_IWR_BLEND, lerp(animator.get(ANIM_IWR_BLEND), 1.0, delta * ANIMATION_BLEND))
 			else:
-				animator.set("parameters/iwr_blend/blend_amount", lerp(animator.get("parameters/iwr_blend/blend_amount"), 0.0, delta * ANIMATION_BLEND))
+				animator.set(ANIM_IWR_BLEND, lerp(animator.get(ANIM_IWR_BLEND), 0.0, delta * ANIMATION_BLEND))
 		else:
-			animator.set("parameters/iwr_blend/blend_amount", lerp(animator.get("parameters/iwr_blend/blend_amount"), -1.0, delta * ANIMATION_BLEND))
+			animator.set(ANIM_IWR_BLEND, lerp(animator.get(ANIM_IWR_BLEND), -1.0, delta * ANIMATION_BLEND))
 	else:
-		animator.set("parameters/ground_air_transition/transition_request", "air")
+		animator.set(ANIM_GROUND_AIR, "air")

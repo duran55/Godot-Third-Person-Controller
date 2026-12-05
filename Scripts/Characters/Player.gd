@@ -31,10 +31,10 @@ func _physics_process(delta):
 	
 	velocity.y -= gravity * delta
 	
-	if Input.is_action_pressed("run"):
-		speed = run_speed
-	else:
+	if Input.is_action_pressed("walk"):
 		speed = walk_speed
+	else:
+		speed = run_speed
 	
 	velocity.x = move_direction.x * speed
 	velocity.z = move_direction.z * speed

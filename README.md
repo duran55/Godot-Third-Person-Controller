@@ -1,13 +1,13 @@
-# Godot Third-Person Controller
+# Godot Third Person Controller
 
-A lightweight third-person character controller template for Godot 4. It includes responsive movement, jumping, camera orbit controls, camera zoom, and an animation-ready player setup.
+A lightweight third-person character controller template for Godot 4. It includes camera-relative movement, mouse and gamepad camera controls, configurable zoom, jumping, and blend-based character animations.
 
 ## Features
 
 - Walk and run movement
 - Jumping and gravity
 - Camera-relative movement
-- Mouse-controlled third-person camera
+- Mouse and right-stick camera control
 - Configurable camera distance and zoom limits
 - Optional field-of-view change while running
 - Floor snapping and smooth character rotation
@@ -15,18 +15,16 @@ A lightweight third-person character controller template for Godot 4. It include
 
 ## Controls
 
-| Action | Default input |
-|---|---|
-| Move forward | `W` |
-| Move backward | `S` |
-| Move left | `A` |
-| Move right | `D` |
-| Run | `Shift` |
-| Jump | `Space` |
-| Zoom in | `Mouse wheel up` |
-| Zoom out | `Mouse wheel down` |
-| Reset zoom | `Middle mouse button` |
-| Orbit camera | Mouse movement |
+| Action | Keyboard / mouse | Gamepad |
+|---|---|---|
+| Move | `W`, `A`, `S`, `D` | Left stick |
+| Walk | `Shift` | — |
+| Jump | `Space` | — |
+| Zoom in | Mouse wheel up | — |
+| Zoom out | Mouse wheel down | — |
+| Reset zoom | Middle mouse button | — |
+| Orbit camera | Mouse movement | Right stick |
+| Quit | `Escape` | — |
 
 ## Getting Started
 
@@ -38,21 +36,21 @@ A lightweight third-person character controller template for Godot 4. It include
    ```
 
 3. Open `project.godot` in the Godot editor.
-4. Run the project. The main scene is `Scenes/Levels/prototype.tscn`.
+4. Run the project. The main scene is `Scenes/Levels/Main.tscn`.
 
 ## Project Structure
 
 ```text
 Scenes/
 ├── Characters/
-│   └── player.tscn          # Player character, camera, and animation setup
+│   └── Player.tscn
 └── Levels/
-    └── prototype.tscn       # Main runnable prototype level
+    └── Main.tscn
 Scripts/
 └── Characters/
-    ├── Player.gd            # Movement, jumping, gravity, and animation logic
-    └── SpringArmPivot.gd    # Camera rotation, zoom, and FOV behavior
-Assets/                      # Models and supporting project assets
+    ├── Player.gd
+    └── SpringArmPivot.gd
+Assets/
 ```
 
 ## Configuration
@@ -71,14 +69,18 @@ Movement and camera behavior are exposed as exported variables in the Godot insp
 - `change_fov_on_run` — Enable or disable run FOV changes
 - `normal_fov` — Camera FOV when walking or airborne
 - `run_fov` — Camera FOV while running on the ground
+- `camera_zoom_enabled` — Enable or disable camera zoom controls
 - `camera_distance_min` — Minimum zoom distance
 - `camera_distance_max` — Maximum zoom distance
 - `camera_distance_default` — Initial camera distance
 - `camera_zoom_step` — Distance changed by each zoom action
+- `mouse_sense` — Mouse camera sensitivity
+- `controller_sense` — Gamepad right-stick camera sensitivity
+- `look_acceleration` — Gamepad camera smoothing
 
 ## Compatibility
 
-- Godot 4.3+
+- Godot 4.4+
 - Forward Plus renderer
 - GDScript
 

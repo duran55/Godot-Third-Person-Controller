@@ -52,7 +52,7 @@ func animate(delta):
 	if is_on_floor():
 		animator.set("parameters/ground_air_transition/transition_request", "grounded")
 		
-		if velocity.length() > 0:
+		if velocity.length_squared() > 0.001:
 			if speed == run_speed:
 				animator.set("parameters/iwr_blend/blend_amount", lerp(animator.get("parameters/iwr_blend/blend_amount"), 1.0, delta * ANIMATION_BLEND))
 			else:
